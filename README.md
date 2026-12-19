@@ -23,7 +23,7 @@ The workflow is committed. Its first deployment attempt failed because this repo
 - Accepts CSV only, up to 10 MB.
 - Processes the file in the visitor's browser; no upload endpoint is configured.
 - Checks basic structure, blank titles/SKUs, repeated SKUs, numeric prices, image URL shape, row widths, duplicate/blank headers, common quote-formatting problems, and comma/semicolon/tab delimiters. It does not force Shopify-specific header names onto generic supplier files.
-- Exports a JSON issue report.
+- Exports a JSON issue report. Price decimals must use a dot (for example `12.50`); comma-decimal formats such as `12,50` are flagged as ambiguous and are not auto-converted.
 - Does not verify Shopify store settings, public accessibility of image URLs, product taxonomy, inventory settings, or guarantee a successful Shopify import.
 
 ## Service scope and limitations
