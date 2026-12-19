@@ -10,7 +10,7 @@ A small, static website and browser-local CSV preflight tool for independent app
 3. Ensure Actions are enabled for the repository.
 4. Pushes to `main` trigger `.github/workflows/pages.yml`. The deployment URL appears in the workflow run and the Pages settings once successful.
 
-The workflow is already committed, but a successful deployment has not yet been verified.
+The workflow is committed. Its first deployment attempt failed because this repository does not yet have a GitHub Pages site enabled (`configure-pages` returned `Get Pages site failed / Not Found`). A repository admin must set **Settings → Pages → Build and deployment → Source → GitHub Actions** once. Then rerun the workflow from **Actions → Deploy static site to GitHub Pages → Run workflow**, or push another commit. Do not treat the site as live until the workflow's deploy job succeeds.
 
 ### Cloudflare Pages
 - Connect this GitHub repository.
