@@ -1,0 +1,5 @@
+Handle,Title,Option1 Name,Option1 Value,Variant SKU,Variant Price,Image Src
+wool-scarf,Wool scarf,Color,Charcoal,WS-001,28.00,https://example.com/images/scarf-charcoal.jpg
+wool-scarf,Wool scarf,Color,Oat,WS-001,28.00,https://example.com/images/scarf-oat.jpg
+canvas-tote,Canvas tote,Color,Natural,CT-004,not-a-price,not-a-valid-url
+linen-shirt,,Size,M,,39.00,https://example.com/images/linen-shirt.jpg
