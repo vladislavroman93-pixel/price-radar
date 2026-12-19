@@ -2,21 +2,25 @@
 
 A small, static website and browser-local CSV preflight tool for independent apparel and accessories stores preparing supplier product data.
 
-## Live-site deployment
+## Live website
 
-### GitHub Pages
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. Ensure Actions are enabled for the repository.
-4. Pushes to `main` trigger `.github/workflows/pages.yml`. The deployment URL appears in the workflow run and the Pages settings once successful.
+**https://variantready.onrender.com**
 
-The workflow is committed. Its first deployment attempt failed because this repository does not yet have a GitHub Pages site enabled (`configure-pages` returned `Get Pages site failed / Not Found`). A second attempt enabled the workflow's automatic enablement option, but GitHub returned **Resource not accessible by integration** while trying to create the Pages site. The connected GitHub integration lacks the permission required to enable Pages. No successful deployment has been verified. This is an external account-permission boundary, not a site-code failure. Do not treat the site as live until the workflow's deploy job succeeds.
+The site is deployed as a Render Static Site from this repository:
 
-### Cloudflare Pages
-- Connect this GitHub repository.
-- Framework preset: **None**.
-- Build command: leave blank.
-- Build output directory: `/` (repository root).
+- Repository: `vladislavroman93-pixel/price-radar`
+- Branch: `main`
+- Build command: none (plain HTML/CSS/JavaScript)
+- Publish directory: repository root (`.`)
+- Auto-deploy: enabled for pushes to `main`
+
+Render static sites are free to deploy. They count against the workspace's included monthly outbound-bandwidth and build-pipeline allowances. Check the Render dashboard's usage and billing pages; do not add paid services or custom-domain purchases for this project. See [Render Static Sites](https://render.com/docs/static-sites) and [Render pricing](https://render.com/pricing).
+
+The site was verified live with an HTTP 200 response on 19 December 2026. Privacy and terms pages also returned HTTP 200. This confirms hosting, not customer demand or revenue.
+
+## GitHub Actions
+
+`.github/workflows/pages.yml` runs repository quality checks. GitHub Pages deployment is not used. An earlier Pages deployment attempt was blocked because the connected GitHub integration could not create/enable the Pages site (`Resource not accessible by integration`). Render is the active host.
 
 ## Local CSV checker
 
@@ -41,7 +45,7 @@ Never invent missing SKUs, prices, sizes, colours, stock, or image URLs. Preserv
 ## Current limitations
 
 - CSV only; XLSX is not supported by the browser checker.
-- No backend, enquiry submission, checkout, or payment processing. Privacy and terms pages are included, and accurately describe the current static/local-only setup.
+- No backend, enquiry submission, checkout, or payment processing. Privacy and terms pages describe the current static/local-only setup.
 - No customer results, testimonials, or validated demand are claimed.
 - The pilot price and turnaround are proposals; confirm each job before accepting it.
 - VariantReady is independent and is not affiliated with or endorsed by Shopify.
