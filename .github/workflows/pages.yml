@@ -15,6 +15,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate JavaScript syntax
+        run: node --check app.js
+      - name: Verify required site files
+        run: |
+          for file in index.html styles.css app.js privacy.html terms.html sample-supplier.csv; do
+            test -s "$file" || { echo "Missing or empty file: $file"; exit 1; }
+          done
+
   build:
     runs-on: ubuntu-latest
     steps:
