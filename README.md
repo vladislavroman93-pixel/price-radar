@@ -10,7 +10,7 @@ A small, static website and browser-local CSV preflight tool for independent app
 3. Ensure Actions are enabled for the repository.
 4. Pushes to `main` trigger `.github/workflows/pages.yml`. The deployment URL appears in the workflow run and the Pages settings once successful.
 
-The workflow is committed. Its first deployment attempt failed because this repository does not yet have a GitHub Pages site enabled (`configure-pages` returned `Get Pages site failed / Not Found`). A repository admin must set **Settings → Pages → Build and deployment → Source → GitHub Actions** once. Then rerun the workflow from **Actions → Deploy static site to GitHub Pages → Run workflow**, or push another commit. Do not treat the site as live until the workflow's deploy job succeeds.
+The workflow is committed. Its first deployment attempt failed because this repository does not yet have a GitHub Pages site enabled (`configure-pages` returned `Get Pages site failed / Not Found`). A second attempt enabled the workflow's automatic enablement option, but GitHub returned **Resource not accessible by integration** while trying to create the Pages site. The connected GitHub integration lacks the permission required to enable Pages. No successful deployment has been verified. This is an external account-permission boundary, not a site-code failure. Do not treat the site as live until the workflow's deploy job succeeds.
 
 ### Cloudflare Pages
 - Connect this GitHub repository.
@@ -22,7 +22,7 @@ The workflow is committed. Its first deployment attempt failed because this repo
 
 - Accepts CSV only, up to 10 MB.
 - Processes the file in the visitor's browser; no upload endpoint is configured.
-- Checks basic structure, common Shopify-style headers, blank titles/SKUs, repeated SKUs, numeric prices, image URL shape, row widths, duplicate/blank headers, and common quote-formatting problems.
+- Checks basic structure, blank titles/SKUs, repeated SKUs, numeric prices, image URL shape, row widths, duplicate/blank headers, common quote-formatting problems, and comma/semicolon/tab delimiters. It does not force Shopify-specific header names onto generic supplier files.
 - Exports a JSON issue report.
 - Does not verify Shopify store settings, public accessibility of image URLs, product taxonomy, inventory settings, or guarantee a successful Shopify import.
 
@@ -41,7 +41,7 @@ Never invent missing SKUs, prices, sizes, colours, stock, or image URLs. Preserv
 ## Current limitations
 
 - CSV only; XLSX is not supported by the browser checker.
-- No backend, enquiry submission, checkout, or payment processing.
+- No backend, enquiry submission, checkout, or payment processing. Privacy and terms pages are included, and accurately describe the current static/local-only setup.
 - No customer results, testimonials, or validated demand are claimed.
 - The pilot price and turnaround are proposals; confirm each job before accepting it.
 - VariantReady is independent and is not affiliated with or endorsed by Shopify.
